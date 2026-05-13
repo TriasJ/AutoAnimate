@@ -1,0 +1,92 @@
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui">
+  <ribbon>
+    <tabs>
+      <tab id="tabAutoAnimate" label="AutoAnimate">
+
+        <group id="grpPreset" label="Preset">
+          <dropDown id="ddPreset" label="Preset:"
+                    sizeString="WWWWWWWWWWWWWWWWW"
+                    onAction="OnPresetChange" getSelectedItemID="GetPresetID">
+            <item id="presetCascadeFade" label="Cascade Fade In"/>
+            <item id="presetStaggerFly" label="Staggered Fly In"/>
+            <item id="presetOneByOne" label="One By One"/>
+            <item id="presetSimultaneous" label="Simultaneous"/>
+            <item id="presetWaveAppear" label="Wave Appear"/>
+          </dropDown>
+          <dropDown id="ddEffect" label="Effect:"
+                    sizeString="WWWWWWWWWWWWW"
+                    onAction="OnEffectChange" getSelectedItemID="GetEffectID">
+            <item id="effFade" label="Fade"/>
+            <item id="effAppear" label="Appear"/>
+            <item id="effFlyIn" label="Fly In"/>
+            <item id="effWipe" label="Wipe"/>
+            <item id="effZoom" label="Zoom"/>
+            <item id="effSplit" label="Split"/>
+            <item id="effBlinds" label="Blinds"/>
+            <item id="effWheel" label="Wheel"/>
+          </dropDown>
+        </group>
+
+        <group id="grpOrder" label="Order">
+          <dropDown id="ddOrder" label="Order:"
+                    sizeString="WWWWWWWWWWWWW"
+                    onAction="OnOrderChange" getSelectedItemID="GetOrderID">
+            <item id="ordZOrder" label="Z-Order (Back to Front)"/>
+            <item id="ordZOrderRev" label="Z-Order (Front to Back)"/>
+            <item id="ordNumbered" label="By Name Number"/>
+            <item id="ordFromLeft" label="From Left"/>
+            <item id="ordFromRight" label="From Right"/>
+            <item id="ordFromTop" label="From Top"/>
+            <item id="ordFromBottom" label="From Bottom"/>
+            <item id="ordFromCenter" label="From Center"/>
+          </dropDown>
+          <editBox id="ebFilter" label="Name Filter:"
+                   sizeString="WWWWWWWWWW"
+                   onChange="OnFilterChange" getText="GetFilterText"/>
+        </group>
+
+        <group id="grpTiming" label="Timing">
+          <dropDown id="ddTrigger" label="Trigger:"
+                    sizeString="WWWWWWWWWWWWW"
+                    onAction="OnTriggerChange" getSelectedItemID="GetTriggerID">
+            <item id="trigAuto" label="Auto (After Previous)"/>
+            <item id="trigClick" label="On Click"/>
+            <item id="trigWith" label="With Previous"/>
+          </dropDown>
+          <editBox id="ebDuration" label="Duration (s):"
+                   sizeString="WWWWW"
+                   onChange="OnDurationChange" getText="GetDurationText"/>
+          <editBox id="ebStagger" label="Stagger (s):"
+                   sizeString="WWWWW"
+                   onChange="OnStaggerChange" getText="GetStaggerText"/>
+        </group>
+
+        <group id="grpActions" label="Actions">
+          <button id="btnAnimate" label="Animate"
+                  size="large"
+                  imageMso="AnimationGallery"
+                  onAction="OnAnimateClick"/>
+          <button id="btnAnimateSlide" label="Animate Slide"
+                  size="large"
+                  imageMso="SlideTransitionApplyToAll"
+                  onAction="OnAnimateSlideClick"/>
+          <separator id="sep1"/>
+          <button id="btnClearAnims" label="Clear Animations"
+                  size="normal"
+                  imageMso="Delete"
+                  onAction="OnClearAnimationsClick"/>
+          <button id="btnListShapes" label="List Shapes"
+                  size="normal"
+                  imageMso="ObjectsRegroup"
+                  onAction="OnListShapesClick"/>
+          <button id="btnAdvanced" label="Advanced Tool"
+                  size="normal"
+                  imageMso="VisualBasicEditor"
+                  onAction="OnAdvancedToolClick"
+                  screentip="Launch Python COM tool for custom math motion paths"/>
+        </group>
+
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>
